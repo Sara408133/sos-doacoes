@@ -1,0 +1,15 @@
+# Ambientes Virtuais
+venv/
+env/
+.env
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Base de dados (opcional - se quiseres que o avaliador comece com uma base limpa)
+# instance/
+
+# Ficheiros do Sistema
+.DS_Store
+Thumbs.db

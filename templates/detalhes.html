@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Detalhes - {{ local['nome_local'] }}{% endblock %}
+
+{% block content %}
+<div class="conteudo-pagina">
+    <a href="/" class="link-voltar">
+        <span class="material-icons">arrow_back</span> Voltar para a Lista de Instituições
+    </a>
+
+    <div class="cabecalho-pagina">
+        <h1>{{ local['nome_local'] }}</h1>
+        <p>Localização e Engajamento Comunitário</p>
+    </div>
+
+    <div class="cartao">
+        <div class="info-contato">
+            <h3 class="texto-terracota">Informações de Contato</h3>
+            <p><strong>CEP:</strong> {{ local['cep'] }}</p>
+            <p><strong>Endereço:</strong> {{ local['endereco'] }}</p>
+            <p><strong>Categorias:</strong> {{ local['categorias'] }}</p>
+            <p><strong>Contato:</strong> {{ local['contacto'] }}</p>
+        </div>
+
+        <div class="mapa-container">
+            <iframe width="100%" height="300" frameborder="0" style="border:0" src="https://maps.google.com/maps?q={{ local['endereco']|replace(' ', '+') }}&t=&z=16&ie=UTF8&iwloc=&output=embed" allowfullscreen></iframe>
+            <div class="mapa-rodape">
+                <span>Localização via Google Maps</span>
+                <a href="https://www.google.com/maps/search/?api=1&query={{ local['endereco']|replace(' ', '+') }}" title="Veja o Endereço no Google Maps" target="_blank" class="btn-detalhes">
+                    <span class="material-icons">navigation</span> Abrir no Google Maps
+                </a>
+            </div>
+        </div>
+
+        <div class="area-avaliacoes">
+            <h3 class="texto-terracota">Avaliar este local</h3>
+            <form action="/avaliar/{{ local['id'] }}" method="POST" class="formulario-avaliacao">
+                <label for="nome_avaliador">Seu Nome:</label>
+                <input type="text" name="nome_avaliador" placeholder="Como deseja ser identificado?" required>
+
+                <label for="nota">Sua Nota:</label>
+                <select name="nota" required>
+                    <option value="5">5 Estrelas - Excelente</option>
+                    <option value="4">4 Estrelas - Muito Bom</option>
+                    <option value="3">3 Estrelas - Bom</option>
+                    <option value="2">2 Estrelas - Regular</option>
+                    <option value="1">1 Estrela - Ruim</option>
+                </select>
+
+                <label for="comentario">Seu Comentário:</label>
+                <textarea name="comentario" rows="3" placeholder="Conte sua experiência..."></textarea>
+
+                <button type="submit" title="Envie sua Avaliação!" class="btn-salvar">Enviar Avaliação</button>
+            </form>
+        </div>
+
+        <div class="area-avaliacoes">
+            <h3 class="texto-terracota">Comentários Recentes</h3>
+            {% if avaliacoes %}
+                {% for avaliacao in avaliacoes %}
+                <div class="comentario-box">
+                    <div class="comentario-header">
+                        <strong>{{ avaliacao['nome_avaliador'] }}</strong>
+                        <span class="estrelas">
+                            {% for _ in range(avaliacao['nota']|int) %}★{% endfor %}
+                        </span>
+                    </div>
+                    <p>{{ avaliacao['comentario'] }}</p>
+                    <small>Postado em: {{ avaliacao['data_avaliacao'] }}</small>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="texto-vazio">Nenhuma avaliação ainda. Seja o primeiro!</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block title %}Acesso Restrito - SOS Vulnerabilidade{% endblock %}
+
+{% block content %}
+<div class="conteudo-centralizado">
+    <div class="formulario formulario-restrito">
+        <span class="material-icons icone-destaque" style="color: var(--verde-sabia);">admin_panel_settings</span>
+        
+        <div class="cabecalho-pagina">
+            <h1 style="font-size: 1.5rem;">Acesso Administrativo</h1>
+        </div>
+        
+        <form action="/login" method="POST">
+            <input type="password" name="senha" placeholder="Digite a senha" required>
+            <button type="submit" class="btn-salvar" style="width: 100%;" title="Faça login como Usuario Master">Entrar no Sistema</button>
+        </form>
+    </div>
+    
+    <a href="/" class="link-voltar" style="margin-top: 20px;">⬅ Voltar ao site público</a>
+</div>
+{% endblock %}

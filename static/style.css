@@ -1,0 +1,579 @@
+/* ==========================================================================
+   1. CONFIGURAÇÕES GERAIS E CORES (A BASE)
+   ========================================================================== */
+:root {
+    --verde-sabia: #586453;
+    --terracota: #a4715c;
+    --areia: #d4a373;
+    --bege-claro: #f9f8f6;
+    --texto-escuro: #3e3a37;
+    --branco: #ffffff;
+    --perigo: #b06d6d;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bege-claro);
+    margin: 0;
+    padding: 0;
+    color: var(--texto-escuro);
+    transition: background 0.3s, color 0.3s; /* Suaviza a troca para Modo Escuro */
+}
+
+/* ==========================================================================
+   2. BARRA DE NAVEGAÇÃO (NAVBAR)
+   ========================================================================== */
+.navbar {
+    background-color: var(--branco);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--verde-sabia);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.nav-links a {
+    margin-left: 20px;
+    color: var(--texto-escuro);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links .nav-admin {
+    border: 1px solid var(--verde-sabia);
+    padding: 6px 12px;
+    border-radius: 4px;
+    color: var(--verde-sabia);
+}
+
+/* ==========================================================================
+   3. ÁREA DE DESTAQUE (HERO)
+   ========================================================================== */
+.hero-section {
+    background-color: var(--verde-sabia);
+    color: var(--branco);
+    text-align: center;
+    padding: 4rem 1rem;
+    border-radius: 12px; 
+}
+
+.hero-section h1 { margin-top: 0; font-size: 2.2rem; }
+
+.barra-pesquisa {
+    max-width: 600px;
+    margin: 20px auto 0;
+}
+
+/* ==========================================================================
+   4. ESTRUTURA E FORMULÁRIOS
+   ========================================================================== */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 20px; /* Garante que nada cole nas bordas */
+}
+
+.cabecalho-pagina {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.formulario {
+    background: var(--branco);
+    padding: 35px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid #eaeaea;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    border: 1px solid #d1ccc5;
+    border-radius: 4px;
+    box-sizing: border-box; /* Essencial para o preenchimento não "vazar" do input */
+}
+/* --- GRUPO DE CHECKBOXES --- */
+.grupo-checkbox {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+    background: #f9f8f6;
+    padding: 15px;
+    border-radius: 4px;
+    border: 1px solid #d1ccc5;
+}
+
+.grupo-checkbox label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin: 0;
+}
+
+.grupo-checkbox input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--verde-sabia); /* Deixa o "check" verde no navegador moderno */
+}
+
+body.dark-mode .grupo-checkbox {
+    background: #2d2d2d;
+    border-color: #444;
+}
+/* ==========================================================================
+   5. CARTÕES E GRID (RESPONSIVIDADE)
+   ========================================================================== */
+.lista-locais {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); /* Organiza os cartões sozinhos */
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.cartao {
+    background: var(--branco);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    border: 1px solid #eaeaea;
+    display: flex;
+    flex-direction: column;
+}
+
+.acoes-cartao {
+    display: flex;
+    flex-wrap: wrap; /* Faz os botões pularem de linha no celular */
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+/* ==========================================================================
+   6. BOTÕES (SISTEMA DE CORES)
+   ========================================================================== */
+.btn-detalhes, .btn-excluir, .btn-salvar, .btn-novo, .btn-editar {
+    flex: 1 1 calc(33% - 10px);
+    min-width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--branco);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-detalhes { background-color: var(--terracota); }
+.btn-novo { background-color: var(--terracota); flex: none; padding: 12px 25px; }
+.btn-editar { background-color: var(--areia); }
+.btn-excluir { background-color: var(--perigo); }
+.btn-salvar { background-color: var(--verde-sabia); width: 100%; font-size: 15px; padding: 14px; }
+
+/* ==========================================================================
+   7. ACESSIBILIDADE E MODO ESCURO
+   ========================================================================== */
+.btn-acessibilidade {
+    background: none; border: none; cursor: pointer; color: var(--verde-sabia);
+    display: inline-flex; align-items: center; padding: 5px; margin: 0 5px;
+}
+
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode .navbar, body.dark-mode .cartao, body.dark-mode .formulario {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark-mode .navbar .logo, body.dark-mode .nav-links a { color: #e0e0e0; }
+body.dark-mode input, body.dark-mode textarea { background-color: #2d2d2d; color: white; border-color: #444; }
+
+/* ==========================================================================
+   8. MAPA E EXTRAS
+   ========================================================================== */
+.mapa-container {
+    margin-top: 20px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+footer {
+    background-color: var(--texto-escuro);
+    color: var(--bege-claro);
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+}
+
+.alerta {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    text-align: center;
+}
+.alerta-sucesso {
+    background-color: #e3ebd6;
+    color: #3b4d2e;
+    border: 1px solid #c5d9b1; 
+}
+.alerta-perigo, .alerta-erro { 
+    background-color: #f9e8e8; 
+    color: var(--perigo); 
+    border: 1px solid #eababa; 
+    font-weight: 500;
+}
+
+/* ==========================================================================
+   9. GALERIA DE FOTOS (SOBRE NÓS)
+   ========================================================================== */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.foto-galeria {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Faz a foto preencher o quadrado sem distorcer */
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.foto-galeria:hover {
+    transform: scale(1.03); /* Leve zoom ao passar o mouse */
+    box-shadow: 0 8px 12px rgba(0,0,0,0.2);
+}
+.foto-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.legenda-hover {
+    position: absolute;
+    bottom: -100%; /* Escondido embaixo */
+    left: 0;
+    width: 100%;
+    background: rgba(164, 113, 92, 0.9); /* Cor Terracota com transparência */
+    color: white;
+    padding: 10px;
+    text-align: center;
+    transition: 0.3s;
+    font-size: 0.85rem;
+}
+
+.foto-container:hover .legenda-hover {
+    bottom: 0; /* Sobe ao passar o mouse */
+}
+
+/* --- GALERIA NO PAINEL DE ADMINISTRAÇÃO --- */
+.mini-galeria {
+    display: grid;
+    /* Cria colunas automáticas que se adaptam ao tamanho da tela */
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.cartao-foto {
+    background: rgba(128, 128, 128, 0.1); /* Fundo suave que funciona no claro e no escuro */
+    padding: 10px;
+    border-radius: 8px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* O SEGREDO PARA A FOTO NÃO ESTOURAR O LAYOUT */
+.img-preview {
+    width: 100%;          /* Ocupa 100% do espaço do cartãozinho */
+    height: 120px;        /* Trava a altura para todas ficarem iguais */
+    object-fit: cover;    /* Corta o excesso da foto sem amassar ou distorcer */
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.cartao-foto p {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+    /* Se a legenda for muito grande, cria as reticências automaticamente */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ==========================================================================
+   10. RESPONSIVIDADE (CELULARES E TABLETS)
+   ========================================================================== */
+@media (max-width: 768px) {
+    /* Transforma a Navbar horizontal em vertical */
+    .navbar {
+        flex-direction: column;
+        padding: 15px 10px;
+        gap: 15px; /* Espaço entre a logo e os links */
+    }
+
+    /* Permite que os links quebrem a linha se não couberem */
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px; /* Espaço uniforme entre os botões */
+    }
+
+    /* Removemos as linhas separadoras e margens laterais no celular */
+    .nav-links a, 
+    .nav-links div {
+        margin-left: 0 !important;
+        border-left: none !important;
+        padding-left: 0 !important;
+    }
+    .formulario {
+        width: 90%; /* Garante que ele nunca encoste 100% nas bordas */
+        margin: 0 auto; 
+        padding: 25px 20px; /* Reduz o espaçamento interno para sobrar espaço fora */
+        box-sizing: border-box;
+    }
+    /* Reduz um pouco o tamanho do título verde gigante para caber melhor */
+    .hero-section h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* ==========================================================================
+   11. BANNER DE CAMPANHAS (HOME)
+   ========================================================================== */
+.banner-campanha {
+    background: linear-gradient(135deg, var(--terracota), #8a5a49);
+    color: var(--branco);
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 30px; 
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(164, 113, 92, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.badge-fogo {
+    background-color: var(--areia);
+    color: var(--texto-escuro);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.campanha-conteudo h2 {
+    margin-top: 0;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.campanha-conteudo p {
+    font-size: 1.1rem;
+    margin-bottom: 0;
+    line-height: 1.5;
+}
+
+/* --- CARROSSEL DE CAMPANHAS --- */
+.carrossel-container {
+    position: relative;
+    overflow: hidden;
+    min-height: 200px; /* Aumentei um pouquinho a altura mínima */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px; /* O SEGREDO AQUI: 40px de respiro em cima/baixo e 20px nas laterais */
+}
+
+.carrossel-slides {
+    width: 100%;
+    position: relative;
+    margin-top: 25px; /* Desgruda o título da campanha do selo "🔥 Ações em Destaque" */
+}
+
+.slide-campanha {
+    display: none; /* Esconde todas as campanhas por padrão */
+    width: 100%;
+    text-align: center;
+    animation: fadeCarrossel 0.8s ease-in-out;
+}
+
+.slide-campanha.ativo {
+    display: block; /* Mostra apenas a campanha que tem a classe 'ativo' */
+}
+
+.ong-parceira {
+    margin-top: 15px;
+    font-size: 0.95rem;
+}
+
+/* Animação suave ao trocar de campanha */
+@keyframes fadeCarrossel {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+/* ==========================================================================
+   12. CAIXA DE CONTATO ONG (E MODO NOTURNO)
+   ========================================================================== */
+
+/* Estilo Padrão (Modo Claro) */
+.caixa-contato-ong {
+    background-color: #f9f8f6;
+    padding: 25px;
+    border-radius: 8px;
+    margin-top: 30px;
+    text-align: center;
+    border: 1px dashed var(--terracota, #d4a373);
+}
+
+.caixa-contato-ong h3 {
+    color: #a4715c;
+    margin-top: 0;
+}
+
+.caixa-contato-ong p {
+    color: #666;
+    font-size: 0.95rem;
+}
+
+/* Adaptação Automática para o Modo Noturno */
+body.dark-mode .caixa-contato-ong {
+    background-color: #2a2826; /* Fundo escuro suave */
+    border-color: #8a5a49; /* Borda mais escura */
+}
+
+body.dark-mode .caixa-contato-ong h3 {
+    color: #e3bba8; /* Terracota mais claro para dar contraste no escuro */
+}
+
+body.dark-mode .caixa-contato-ong p {
+    color: #cccccc; /* Texto cinza claro para não cansar a vista */
+}
+
+/* --- CLASSES GLOBAIS DE ESTRUTURA --- */
+.conteudo-pagina {
+    padding-top: 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.conteudo-centralizado {
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- FORMULÁRIOS ESPECÍFICOS --- */
+.formulario-restrito {
+    text-align: center;
+    max-width: 450px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.borda-perigo {
+    border-top: 5px solid var(--perigo, #b06d6d);
+}
+
+.texto-perigo {
+    color: var(--perigo, #b06d6d);
+}
+
+.icone-destaque {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+/* --- DETALHES E MAPAS --- */
+.link-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: var(--verde-sabia, #586453);
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.mapa-container {
+    margin-top: 30px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.mapa-rodape {
+    padding: 15px;
+    background: #f9f8f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- LAYOUTS DIVIDIDOS (Grids) --- */
+.grid-duas-colunas {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.coluna {
+    flex: 1;
+    min-width: 300px;
+}

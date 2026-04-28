@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="shortcut icon" href="{{ url_for('static', filename='img/logo.ico') }}" type="image/x-icon">
+    <link rel="stylesheet" href="/static/style.css">
+    
+    <title>{% block title %}SOS Vulnerabilidade - Castanhal{% endblock %}</title>
+    <style> html { scroll-behavior: smooth; } </style>
+</head>
+<body>
+    
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="material-icons" style="font-size: 28px; vertical-align: middle;">volunteer_activism</span>
+            SOS Vulnerabilidade
+        </a>
+        <div class="nav-links" style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <a href="/" title="Home">Início</a>
+            <a href="/#sobre" title="Conheça quem somos!">Sobre Nós</a>
+
+            <div style="border-left: 1px solid #ccc; padding-left: 10px; display: flex; gap: 5px;">
+                <button onclick="alterarTamanhoFonte('aumentar')" class="btn-acessibilidade" title="Aumentar Fonte" style="background:none; border:none; cursor:pointer;"><span class="material-icons">format_size</span>+</button>
+                <button onclick="alterarTamanhoFonte('diminuir')" class="btn-acessibilidade" title="Diminuir Fonte" style="background:none; border:none; cursor:pointer;"><span class="material-icons">format_size</span>-</button>
+                <button onclick="toggleDarkMode()" class="btn-acessibilidade" title="Modo Escuro" style="background:none; border:none; cursor:pointer;"><span class="material-icons">brightness_4</span></button>
+            </div>
+
+            {% if session.get('logado') %}
+
+                <a href="/cadastrar" title="Cadastre uma instituição" class="nav-admin" style="display: inline-flex; align-items: center; gap: 5px;">
+                    <span class="material-icons" style="font-size: 18px;">add_circle</span> Nova ONG
+                </a>
+                
+                <a href="/gerenciar_galeria" title="Gerencie a galeria de fotos" class="nav-admin">📸 Galeria</a>
+                <a href="/gerenciar_campanhas" title="Gerencie as campanhas" class="nav-admin">🎯 Campanhas</a>
+                <a href="/logout" title="Volte para site público" style="color: var(--perigo);">Sair</a>
+
+            {% else %}
+                <a href="/login" title="Faça login como Usuario Master" class="btn-entrar">Entrar</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main>
+        {% with mensagens = get_flashed_messages(with_categories=true) %}
+            {% if mensagens %}
+                {% for categoria, mensagem in mensagens %}
+                    <div class="alerta alerta-{{ categoria }}" style="margin-bottom: 20px; text-align: center;">{{ mensagem }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SOS Vulnerabilidade - Projeto de Extensão Universitária.</p>
+        <p>Desenvolvido para a comunidade de Castanhal, PA.</p>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Confirmar Exclusão - SOS Vulnerabilidade{% endblock %}
+
+{% block content %}
+<div class="conteudo-centralizado">
+    <div class="formulario formulario-restrito borda-perigo">
+        <span class="material-icons icone-destaque texto-perigo">warning</span>
+        
+        <div class="cabecalho-pagina">
+            <h1 class="texto-perigo" style="font-size: 1.5rem;">Atenção!</h1>
+            <p>Você está prestes a excluir permanentemente a instituição <strong>{{ local['nome_local'] }}</strong>.</p>
+        </div>
+        
+        <form action="/deletar/{{ local['id'] }}" method="POST">
+            <input type="password" name="senha" placeholder="Digite a senha" required>
+            <button type="submit" title="Excluir definitivamente" class="btn-excluir" style="width: 100%; margin-top: 15px;">Confirmar Exclusão Definitiva</button>
+        </form>
+    </div>
+    
+    <a href="/" class="link-voltar" style="margin-top: 20px;">⬅ Cancelar e Voltar em Segurança</a>
+</div>
+{% endblock %}

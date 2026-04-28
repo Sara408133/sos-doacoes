@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+    
+    <header class="hero-section">
+        <h1>Conectando quem precisa a quem pode ajudar.</h1>
+        <p>Encontre instituições em Castanhal e faça a sua doação.</p>
+        <section class="barra-pesquisa">
+            <input type="text" id="busca" placeholder="Buscar por roupas, alimentos, bairros...">
+        </section>
+    </header>
+
+    {% if campanhas %}
+    <div class="banner-campanha carrossel-container">
+        <span class="badge-fogo">🔥 Ações Solidárias em Destaque</span>
+        
+        <div class="carrossel-slides">
+            {% for campanha in campanhas %}
+            <div class="campanha-conteudo slide-campanha {% if loop.index == 1 %}ativo{% endif %}">
+                <h2>{{ campanha['titulo'] }}</h2>
+                <p>{{ campanha['descricao'] }}</p>
+                <p class="ong-parceira">
+                    <strong>🤝 ONG Parceira / Ponto de Coleta:</strong> {{ campanha['ong_parceira'] }}
+                </p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px;">
+        <h2>Instituições e Pontos de Coleta</h2>
+    </div>
+
+    <section class="lista-locais" id="lista-locais">
+        {% for local in locais %}
+        <div class="cartao">
+            <h3>{{ local['nome_local'] }}</h3>
+            
+            <div class="nota-ranking">
+                <span class="estrelas" style="color: #d4a373;">
+                    {% for _ in range(local['media_notas']|int) %}★{% endfor %}
+                </span>
+                <small>({{ "%.1f"|format(local['media_notas']) }})</small>
+            </div>
+
+            <p><strong>CEP:</strong> {{ local['cep'] }}</p>
+            <p><strong>Endereço:</strong> {{ local['endereco'] }}</p>
+            <p><strong>Aceita:</strong> {{ local['categorias'] }}</p>
+            <p><strong>Contato:</strong> {{ local['contacto'] }}</p>
+            
+            <div class="acoes-cartao">
+                <a href="/detalhes/{{ local['id'] }}" title="Veja mais informações" class="btn-detalhes">
+                    <span class="material-icons icone-botao">info</span> Detalhes
+                </a>
+                
+                {% if session.get('logado') %}
+                    <a href="/editar/{{ local['id'] }}" title="Edite os dados desta instituição" class="btn-editar">
+                        <span class="material-icons icone-botao">edit</span> Editar
+                    </a>
+                    <a href="/confirmar_exclusao/{{ local['id'] }}" title="Exclua esta instituição" class="btn-excluir">
+                        <span class="material-icons icone-botao">delete</span> Excluir
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        {% else %}
+            <p>Nenhuma instituição cadastrada ainda.</p>
+        {% endfor %}
+    </section>
+
+    <section id="sobre" style="margin-top: 80px; padding-top: 40px; border-top: 1px solid #eaeaea; text-align: center;">
+        <div class="cabecalho-pagina">
+            <h2>Nossa Missão & Impacto</h2>
+            <p>Conheça a organização por trás do SOS Vulnerabilidade.</p>
+        </div>
+
+        <div class="cartao" style="max-width: 900px; margin: 0 auto; text-align: left; padding: 40px;">
+            <p style="font-size: 1.1rem; color: #586453; font-weight: bold;">Bem-vindo ao SOS Vulnerabilidade.</p>
+            <p>Este é um projeto de extensão idealizado para fortalecer a rede de solidariedade na cidade de Castanhal, PA.</p>
+            <p>Nosso objetivo é utilizar a tecnologia para aplicar o Modelo 3C (Comunicação, Coordenação e Cooperação), conectando rapidamente pessoas que desejam fazer doações com as instituições e ONGs locais que mais precisam.</p>
+                
+            <div class="caixa-contato-ong">
+                <h3>É uma ONG e quer cadastrar seu local ou uma Campanha?</h3>
+                <p>Nossa equipe faz a curadoria de todos os locais para garantir a segurança dos doadores. Fale conosco para incluir sua instituição na plataforma!</p>
+                <a href="https://wa.me/5591985315282" title="Entre em contato com nosso time para cadastrar sua empresa e receber doações" target="_blank" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 25px; margin-top: 15px; background-color: #25D366; color: #ffffff; text-decoration: none; border-radius: 6px; font-weight: bold; text-transform: uppercase; font-size: 0.95rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: background-color 0.3s;">
+                    <span style="font-size: 1.3rem;">📲</span> Solicitar Cadastro
+                </a>
+            </div>
+            
+            <h3 style="color: var(--terracota, #a4715c); margin-top: 40px; border-bottom: 1px solid rgba(164, 113, 92, 0.3); padding-bottom: 10px;">Ações na Comunidade</h3>
+            <p style="font-size: 0.95rem; opacity: 0.85;">Confira alguns registos das nossas entregas e mobilizações recentes:</p>
+            
+            <div class="galeria-grid">
+                {% for foto in fotos_galeria %}
+                <div class="foto-container">
+                    <img src="{{ foto['url_imagem'] }}" 
+                        alt="{{ foto['legenda'] }}" 
+                        title="{{ foto['legenda'] }}" class="foto-galeria">
+                    <div class="legenda-hover">{{ foto['legenda'] }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

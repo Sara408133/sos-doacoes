@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar Campanhas - SOS Vulnerabilidade{% endblock %}
+
+{% block content %}
+<div class="conteudo-pagina">
+    <div class="cabecalho-pagina">
+        <h2>Gerenciar Campanhas e Ações Sociais</h2>
+        <p>Controle as ações em destaque na plataforma.</p>
+    </div>
+
+    <div class="grid-duas-colunas">
+        <div class="coluna">
+            <div class="cartao">
+                <h3 class="texto-verde"><span class="material-icons">add_circle</span> Nova Campanha</h3>
+                <form action="/gerenciar_campanhas" method="POST" class="form-compacto">
+                    <label>Título da Ação:</label>
+                    <input type="text" name="titulo" placeholder="Ex: Campanha do Agasalho 2026" required>
+
+                    <label>ONG Parceira:</label>
+                    <input type="text" name="ong_parceira" placeholder="Ex: CRAS Castanhal" required>
+
+                    <label>Descrição:</label>
+                    <textarea name="descricao" rows="4" placeholder="O que está sendo arrecadado?" required></textarea>
+
+                    <button type="submit" class="btn-salvar">Lançar Campanha</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="coluna">
+            <h3 class="texto-terracota"><span class="material-icons">list_alt</span> Atuais</h3>
+            <div class="lista-mini">
+                {% for campanha in campanhas %}
+                <div class="cartao-mini status-{{ campanha['status']|lower }}">
+                    <h4>{{ campanha['titulo'] }}</h4>
+                    <p>Status: <strong>{{ campanha['status'] }}</strong></p>
+                    <a href="/alternar_campanha/{{ campanha['id'] }}" class="btn-editar">
+                        <span class="material-icons">swap_horiz</span> Alterar Status
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

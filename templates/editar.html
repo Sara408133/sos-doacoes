@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Editar - {{ local['nome_local'] }}{% endblock %}
+
+{% block content %}
+<div class="conteudo-pagina">
+    <div class="cabecalho-pagina">
+        <h1>Editar Instituição</h1>
+        <p>Atualize os dados cadastrais no sistema.</p>
+    </div>
+
+    <form action="/editar/{{ local['id'] }}" method="POST" class="formulario">
+        <label for="nome">Nome do Local:</label>
+        <input type="text" id="nome" name="nome" value="{{ local['nome_local'] }}" required>
+
+        <label for="cep">CEP:</label>
+        <input type="text" id="cep" name="cep" value="{{ local['cep'] }}" maxlength="9" required onblur="buscarCEP(this.value)">
+
+        <label for="rua">Endereço Base:</label>
+        <input type="text" id="rua" name="rua" value="{{ local['endereco'] }}" required>
+
+        <label for="numero">Número / Complemento:</label>
+        <input type="text" id="numero" name="numero" placeholder="Atualize se necessário">
+
+        <label>O que aceita? (Selecione as opções):</label>
+            <div class="grupo-checkbox">
+                <label><input type="checkbox" name="categorias" value="Alimentos" {% if 'Alimentos' in local['categorias'] %}checked{% endif %}> Alimentos</label>
+                <label><input type="checkbox" name="categorias" value="Roupas" {% if 'Roupas' in local['categorias'] %}checked{% endif %}> Roupas</label>
+                <label><input type="checkbox" name="categorias" value="Brinquedos" {% if 'Brinquedos' in local['categorias'] %}checked{% endif %}> Brinquedos</label>
+                <label><input type="checkbox" name="categorias" value="Móveis" {% if 'Móveis' in local['categorias'] %}checked{% endif %}> Móveis</label>
+                <label><input type="checkbox" name="categorias" value="Higiene Pessoal" {% if 'Higiene Pessoal' in local['categorias'] %}checked{% endif %}> Higiene Pessoal</label>
+                <label><input type="checkbox" name="categorias" value="Materiais Escolares" {% if 'Materiais Escolares' in local['categorias'] %}checked{% endif %}> Mat. Escolares</label>
+                <label><input type="checkbox" name="categorias" value="Voluntariado" {% if 'Voluntariado' in local['categorias'] %}checked{% endif %}> Voluntariado</label>
+            </div>
+
+        <label for="contacto">Contato:</label>
+        <input type="text" id="contacto" name="contacto" placeholder="Ex: (91) 99999-9999" maxlength="15" minlength="14" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite um número de telefone válido com DDD. Ex: (91) 98888-7777" oninput="aplicarMascaraTelefone(this)"
+            value="{{ local['contacto'] }}" 
+            oninput="aplicarMascaraTelefone(this)" 
+            required>
+        
+        <button type="submit" title="Salve as alterações aqui" class="btn-salvar">Salvar Alterações</button>
+    </form>
+    
+    <a href="/" class="link-voltar">⬅ Cancelar e Voltar</a>
+</div>
+{% endblock %}

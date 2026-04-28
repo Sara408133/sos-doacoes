@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Cadastrar Ponto de Coleta - SOS Vulnerabilidade{% endblock %}
+
+{% block content %}
+<div class="conteudo-pagina">
+    <div class="cabecalho-pagina">
+        <h1>Novo Ponto de Coleta</h1>
+        <p>Cadastre uma nova instituição ou ponto de apoio em Castanhal.</p>
+    </div>
+
+    <form action="/cadastrar" method="POST" class="formulario">
+        <label for="nome">Nome do Local (Instituição/ONG):</label>
+        <input type="text" id="nome" name="nome" required>
+        
+        <label for="cep">CEP:</label>
+        <input type="text" id="cep" name="cep" placeholder="Ex: 68740000" maxlength="9" required onblur="buscarCEP(this.value)">
+
+        <label for="rua">Endereço (Rua, Bairro, Cidade):</label>
+        <input type="text" id="rua" name="rua" placeholder="Preenchimento automático pelo CEP" required>
+
+        <label for="numero">Número / Complemento:</label>
+        <input type="text" id="numero" name="numero" placeholder="Ex: 123, Sala 4" required>
+
+        <label>O que aceita? (Selecione as opções):</label>
+            <div class="grupo-checkbox">
+                <label><input type="checkbox" name="categorias" value="Alimentos"> Alimentos</label>
+                <label><input type="checkbox" name="categorias" value="Roupas"> Roupas</label>
+                <label><input type="checkbox" name="categorias" value="Brinquedos"> Brinquedos</label>
+                <label><input type="checkbox" name="categorias" value="Móveis"> Móveis</label>
+                <label><input type="checkbox" name="categorias" value="Higiene Pessoal"> Higiene Pessoal</label>
+                <label><input type="checkbox" name="categorias" value="Materiais Escolares"> Mat. Escolares</label>
+                <label><input type="checkbox" name="categorias" value="Voluntariado"> Voluntariado</label>
+            </div>
+
+        <label for="contacto">Contato (Apenas números):</label>
+        <input type="text" id="contacto" name="contacto" placeholder="Ex: (91) 99999-9999" maxlength="15" minlength="14" pattern="\(\d{2}\) \d{4,5}-\d{4}" title="Digite um número de telefone válido com DDD. Ex: (91) 98888-7777" oninput="aplicarMascaraTelefone(this)" required>
+
+        <button type="submit" class="btn-salvar" title="Clique para salvar as informações da nova instituição">Registrar no Sistema</button>
+    </form>
+    
+    <a href="/" class="link-voltar">⬅ Cancelar e Voltar</a>
+</div>
+{% endblock %}

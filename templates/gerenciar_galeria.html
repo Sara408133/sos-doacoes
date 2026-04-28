@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Gerenciar Galeria - SOS Vulnerabilidade{% endblock %}
+
+{% block content %}
+<div class="conteudo-pagina">
+    <div class="cabecalho-pagina">
+        <h2>Galeria de Impacto</h2>
+        <p>Registre as fotos das entregas e eventos realizados.</p>
+    </div>
+
+    <div class="grid-duas-colunas">
+        <div class="coluna">
+            <div class="cartao">
+                <h3 class="texto-verde">+ Adicionar Registro</h3>
+                <form action="/gerenciar_galeria" method="POST" class="form-compacto">
+                    <label>URL ou Caminho da Imagem:</label>
+                    <input type="text" name="url_imagem" placeholder="/static/img/evento.jpg" required>
+                    
+                    <label>Legenda (Tooltip):</label>
+                    <textarea name="legenda" rows="2" placeholder="Ex: Doação no Bairro Estrela" required></textarea>
+                    
+                    <button type="submit" class="btn-salvar">Adicionar à Galeria</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="coluna">
+            <h3>Fotos Ativas</h3>
+            <div class="mini-galeria">
+                {% for foto in fotos %}
+                <div class="cartao-foto">
+                    <img src="{{ foto['url_imagem'] }}" class="img-preview">
+                    <p>{{ foto['legenda'] }}</p>
+                    <a href="/excluir_foto/{{ foto['id'] }}" class="texto-perigo">Remover</a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
